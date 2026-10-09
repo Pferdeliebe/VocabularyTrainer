@@ -72,6 +72,11 @@ class Ui_WindowWriteVocabularies(object):
         self.pb_statistic.setGeometry(QtCore.QRect(870, 180, 181, 51))
         self.pb_statistic.setStyleSheet("background-color: rgb(170, 170, 255);")
         self.pb_statistic.setObjectName("pb_statistic")
+        self.pb_correct = QtWidgets.QPushButton(parent=self.centralwidget)
+        self.pb_correct.setGeometry(QtCore.QRect(870, 380, 181, 51))
+        self.pb_correct.setStyleSheet("background-color: rgb(170, 170, 255);\n"
+"background-color: rgb(143, 240, 164);")
+        self.pb_correct.setObjectName("pb_correct")
         WindowWriteVocabularies.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=WindowWriteVocabularies)
         self.menubar.setGeometry(QtCore.QRect(0, 0, 1124, 23))
@@ -94,3 +99,4 @@ class Ui_WindowWriteVocabularies(object):
         self.pb_check.setText(_translate("WindowWriteVocabularies", "Überprüfen"))
         self.pb_check.setShortcut(_translate("WindowWriteVocabularies", "Return"))
         self.pb_statistic.setText(_translate("WindowWriteVocabularies", "Statistik"))
+        self.pb_correct.setText(_translate("WindowWriteVocabularies", "Doch richtig!"))

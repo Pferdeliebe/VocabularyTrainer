@@ -43,14 +43,17 @@ class WindowWritesVocabularies(QtWidgets.QMainWindow):
         self.controller = controller
         self.direction = direction
         self.folder = folder
+        self.pb_correct_clicked = False
 
 
         self.ui.pb_back.clicked.connect(self.controller.back_write_vocabularies)
         self.ui.pb_check.clicked.connect(self.check_translation)
+        self.ui.pb_correct.clicked.connect(self.is_correct)
         self.ui.l_input.textChanged.connect(self.check_entry)
         self.ui.pb_card.clicked.connect(self.card)
         self.ui.pb_check.setEnabled(False)
         self.ui.pb_card.setEnabled(False)
+        self.ui.pb_correct.setEnabled(False)
         self.ui.pb_statistic.hide()
 
         mongodb_manager.update_known(self.folder, True)
@@ -68,6 +71,7 @@ class WindowWritesVocabularies(QtWidgets.QMainWindow):
         if len(self.vocabulary_list) == 0:
             self.ui.l_card.clear()
             self.ui.l_text.clear()
+            self.ui.l_text.setText("Richtig!")
             self.ui.l_input.clear()
             self.ui.l_card.setText("Ende!\n Sie haben es geschafft!")
             self.ui.pb_check.setEnabled(False)
@@ -94,7 +98,9 @@ class WindowWritesVocabularies(QtWidgets.QMainWindow):
         self.ui.l_card.setText(self.english)
         self.ui.l_input.clear()
         self.ui.l_text.clear()
+        self.ui.l_input.setEnabled(True)
         self.ui.pb_statistic.setEnabled(True)
+        self.ui.pb_correct.setEnabled(False)
 
 
     def check_folder_empty(self) -> None:
@@ -120,6 +126,7 @@ class WindowWritesVocabularies(QtWidgets.QMainWindow):
             self.start(self.direction)
         else:
             mongodb_manager.update_known_id(self.vocabulary, False)
+            self.wrong_vocabulary = self.vocabulary
             self.ui.l_text.clear()
             self.ui.l_text.setText("Falsch!")
             self.ui.l_card.clear()
@@ -127,6 +134,7 @@ class WindowWritesVocabularies(QtWidgets.QMainWindow):
             self.take_vocabulary = self.vocabulary_list.pop(0)
             self.vocabulary_list.append(self.take_vocabulary)
             self.start(self.direction)
+            self.ui.pb_correct.setEnabled(True)
         self.ui.pb_check.setEnabled(False)
 
     def check_entry(self) -> None:
@@ -135,6 +143,19 @@ class WindowWritesVocabularies(QtWidgets.QMainWindow):
             self.ui.pb_check.setEnabled(True)
         else:
             self.ui.pb_check.setEnabled(False)
+
+    def is_correct(self) -> None:
+        """Makes the vocabulary correct, if the user pushes the correct button."""
+        mongodb_manager.update_known_id(self.wrong_vocabulary, True)
+        self.vocabulary_list.remove(self.wrong_vocabulary)
+        self.ui.pb_correct.setEnabled(False)
+        self.ui.l_input.clear()
+        self.ui.l_text.setText("Richtig!")
+        self.ui.l_card.clear()
+        self.ui.l_input.setEnabled(False)
+        self.start(self.direction)
+
+
 
     def show_statistic(self) -> None:
         """
