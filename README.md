@@ -11,13 +11,13 @@ It is an application using MongoDB and Qt that was developed using object-orient
 ## View Application
 
 ### Main Menu
-![Main Menu](vocabulary_trainer/screenshots/main_menu.png)
+![Main Menu](screenshots/main_menu.png)
 
 ### Vocabulary Management
-![Vocabulary Management](vocabulary_trainer/screenshots/vocabulary_management.png)
+![Vocabulary Management](screenshots/vocabulary_management.png)
 
 ### Learning Mode
-![Learning Mode](vocabulary_trainer/screenshots/learning_mode.png)
+![Learning Mode](screenshots/learning_mode.png)
 
 
 ## Setup
