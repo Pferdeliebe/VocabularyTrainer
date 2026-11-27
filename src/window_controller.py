@@ -1,3 +1,4 @@
+from src.fill_cloze_text import WindowFolderQueryClozeText, WindowFillClozeText
 from write_vocabularies import *
 from main_menue import *
 from vocabularies_management import *
@@ -179,3 +180,20 @@ class Controller:
         elif self.get_number.number == 2:
             manager.open_window(self.window_statistic, self.window_choose_folder_write_vocabularies)
 
+    def selection_folder_cloze_text(self) -> None:
+        """Closes the main menu and opens the selection of the folders for choosing vocabularies for the cloze text."""
+        self.window_folder_query_cloze_text = WindowFolderQueryClozeText(self)
+        manager.open_window(self.window_main, self.window_folder_query_cloze_text)
+
+    def back_folder_query_cloze_text(self) -> None:
+        """Closes the folder selection of the cloze text and opens the main menu."""
+        manager.open_window(self.window_folder_query_cloze_text, self.window_main)
+
+    def open_fill_cloze_text(self, folder: str) -> None:
+        """Closes the folder selection of filling the cloze text and opens filling the cloze text."""
+        self.window_fill_cloze_text = WindowFillClozeText(self, folder)
+        manager.open_window(self.window_folder_query_cloze_text, self.window_fill_cloze_text)
+
+    def back_fill_cloze_text(self) -> None:
+        """Closes the window with the cloze text and opens the folder selection."""
+        manager.open_window(self.window_fill_cloze_text, self.window_folder_query_cloze_text)

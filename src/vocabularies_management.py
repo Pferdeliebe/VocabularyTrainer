@@ -20,6 +20,7 @@ class WindowVocabularyManagement(QtWidgets.QMainWindow):
         self.ui.pb_delete_vocabularies.clicked.connect(self.controller.selection_delete)
 
 
+
     def get_show_folders(self) -> None:
         """Gives the sorted folders to the controller."""
         self.controller.show_folders(self.get_folders())

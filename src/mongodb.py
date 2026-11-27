@@ -2,6 +2,10 @@ from bson import ObjectId
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure
 from pymongo.synchronous.cursor import Cursor
+from logger import logger
+import sys
+
+log = logger()
 
 class MongoDBManager:
     def __init__(self):
@@ -12,7 +16,8 @@ class MongoDBManager:
             self.collection = self.database["Vokabeln"]
 
         except ConnectionFailure:
-            print("There is no connection to MongoDB possible.")
+            log.logger.critical("There is no connection to MongoDB possible.")
+            sys.exit(1)
 
     def get_folders(self) -> list[str]:
         """Takes the folders."""

@@ -13,6 +13,7 @@ class WindowMain(QtWidgets.QMainWindow):
         self.ui.pb_manage_vocabularies.clicked.connect(self.controller.manage_vocabularies)
         self.ui.pb_ask_vocabularies.clicked.connect(self.controller.ask_vocabularies)
         self.ui.pb_write_vocabularies.clicked.connect(self.controller.write_vocabularies)
+        self.ui.pb_cloze_text.clicked.connect(self.controller.selection_folder_cloze_text)
 
     def exit_app(self) -> None:
         """Exits the program."""
