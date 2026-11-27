@@ -59,6 +59,22 @@ It is an application using MongoDB and Qt that was developed using object-orient
     - db.createCollection("Vokabeln")
     - db.Vokabeln.insertOne({ Englisch: "apple", Deutsch: "Apfel", Kategorie: "Obst" })
 
+6. Installation Ollama:
+
+   - Download and install Ollama from the offical webside:
+           https://ollama.com/download
+     
+   - Install the basic modell:
+           ```
+     ollama pull llama3.2:3b```
+
+   - Create the model Jonny:
+        The model Jonny is based on Llama 3.2 (3B).
+        ``` ollama create jonny -f ./Ollama/Modelfile```
+     
+   - Install the Python package:
+     ``` pip install ollama```
+
 
    Done! You can start the project now.
 
