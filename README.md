@@ -11,13 +11,13 @@ It is an application using MongoDB and Qt that was developed using object-orient
 ## View Application
 
 ### Main Menu
-![Main Menu](vocabulary_trainer/screenshots/main_menu.png)
+![Main Menu](screenshots/main_menu.png)
 
 ### Vocabulary Management
-![Vocabulary Management](vocabulary_trainer/screenshots/vocabulary_management.png)
+![Vocabulary Management](screenshots/vocabulary_management.png)
 
 ### Learning Mode
-![Learning Mode](vocabulary_trainer/screenshots/learning_mode.png)
+![Learning Mode](screenshots/learning_mode.png)
 
 
 ## Setup
@@ -42,11 +42,11 @@ It is an application using MongoDB and Qt that was developed using object-orient
 
         source .venv/bin/activate
 
-4. Install the dependencies:
+3. Install the dependencies:
    
          pip install -r requirements.txt
 
-5. Set up MongoDB locally (required for `vocabulary_trainer/src/main.py`)
+4. Set up MongoDB locally (required for `vocabulary_trainer/src/main.py`)
 
    - MongoDB must be running locally on `mongodb://localhost:27017/`
    - Expected database: `Vokabeltrainer`
@@ -58,6 +58,25 @@ It is an application using MongoDB and Qt that was developed using object-orient
     - use Vokabeltrainer
     - db.createCollection("Vokabeln")
     - db.Vokabeln.insertOne({ Englisch: "apple", Deutsch: "Apfel", Kategorie: "Obst" })
+
+5. Installation Ollama:
+
+   5.1 Download and install Ollama from the offical webside:
+
+            https://ollama.com/download
+     
+   5.2 Install the basic modell:
+
+            ollama pull llama3.2:3b
+
+   5.3 Create the model Jonny:
+      The model Jonny is based on Llama 3.2 (3B).
+
+           ollama create jonny -f Ollama/Modelfile
+     
+   5.4 Install the Python package:
+
+         pip install ollama
 
 
    Done! You can start the project now.
