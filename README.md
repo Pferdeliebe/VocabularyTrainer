@@ -5,7 +5,7 @@ Then I have the right solution for you!
 This is a desktop application for learning with digital flashcards. 
 You can quiz yourself on your vocabulary, organize your vocabulary into folders, and manage your vocabulary collections easily.
 
-It is an application using MongoDB and Qt that was developed using object-oriented programming.
+It is an application using MongoDB, Qt and Ollama that was developed using object-oriented programming.
 
 
 ## View Application
